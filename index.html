@@ -163,6 +163,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
     const id = a.dataset.id;
     const grupo = (links.find(l => l.id === id) || {}).g;
     if (window.fbq) fbq("trackCustom", "CliqueLink", { link: id, grupo: grupo, origem: origem });
+    // Um evento por botão, para ver quais links são mais clicados
+    if (window.fbq && id) fbq("trackCustom", "Clique_" + id, { grupo: grupo, origem: origem });
     if (gaOn) gtag("event", "clique_link", { link_nome: id, link_grupo: grupo, origem_visita: origem, transport_type: "beacon" });
   });
 }
