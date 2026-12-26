@@ -162,9 +162,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
     if (!a || isPreview) return;
     const id = a.dataset.id;
     const grupo = (links.find(l => l.id === id) || {}).g;
-    if (window.fbq) fbq("trackCustom", "CliqueLink", { link: id, grupo: grupo, origem: origem });
+    // Cada envio leva um ID único. Se a mesma batida chegar à Meta pelo navegador
+    // e pelo servidor de conversões ligado ao pixel, a Meta junta as duas e conta uma só.
+    const cid = "cl." + Date.now().toString(36) + "." + Math.random().toString(36).slice(2, 10);
+    if (window.fbq) fbq("trackCustom", "CliqueLink", { link: id, grupo: grupo, origem: origem }, { eventID: cid });
     // Um evento por botão, para ver quais links são mais clicados
-    if (window.fbq && id) fbq("trackCustom", "Clique_" + id, { grupo: grupo, origem: origem });
+    if (window.fbq && id) fbq("trackCustom", "Clique_" + id, { grupo: grupo, origem: origem }, { eventID: cid + ".b" });
     if (gaOn) gtag("event", "clique_link", { link_nome: id, link_grupo: grupo, origem_visita: origem, transport_type: "beacon" });
   });
 }
